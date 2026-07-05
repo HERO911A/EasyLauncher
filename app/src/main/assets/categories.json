@@ -1,0 +1,57 @@
+{
+  "folders": ["Social", "Media", "Funs & Casuals", "LifeStyle", "Google", "Tools", "Other"],
+
+  "package_rules": {
+    "Social": [
+      "com.android.contacts", "com.discord", "com.facebook.katana", "com.instagram.android",
+      "com.google.android.apps.messaging", "com.facebook.orca", "com.snapchat.android",
+      "org.telegram.messenger", "com.zhiliaoapp.musically", "com.truecaller",
+      "com.whatsapp", "com.whatsapp.w4b"
+    ],
+    "Media": [
+      "com.anghami", "radio.fm", "com.google.android.apps.photos", "com.android.gallery3d",
+      "com.jrtstudio.AnotherMusicPlayer", "com.maxmpz.audioplayer", "com.google.android.apps.recorder",
+      "tw.twist", "video.player", "idm.internet.download.manager", "com.bitmovin.watchit",
+      "com.wpt.watchit"
+    ],
+    "Funs & Casuals": [
+      "com.vodafone.myvodafone.eg", "com.google.android.apps.authenticator2",
+      "com.samsung.android.app.telephonyui", "com.mi.android.globalFileexplorer",
+      "com.miui.filemanager", "com.miui.miuilite.gamebooster", "com.miui.securitycenter"
+    ],
+    "LifeStyle": [
+      "com.orange.egypt", "com.fawry", "com.valvesoftware.android.steam.community",
+      "tv.twitch.android.app", "com.miui.weather2", "com.google.android.apps.weather"
+    ],
+    "Google": [
+      "com.google.android.googlequicksearchbox", "com.google.android.gm",
+      "com.google.android.apps.maps", "com.google.android.youtube",
+      "com.google.android.apps.docs", "com.google.android.calendar",
+      "com.google.android.documentsui", "com.miui.calculator", "com.android.deskclock",
+      "com.google.android.apps.bard", "com.google.android.keep", "com.android.vending"
+    ],
+    "Tools": [
+      "es.calces", "com.mi.android.globalpersonalassistant", "com.etisalat.myetisalat",
+      "com.android.dialer", "com.android.phone", "com.miui.securitycore",
+      "com.android.settings", "com.google.android.apps.stickers", "vn.mia.via",
+      "com.whatsapp.w4b", "rs.pedjaapps.ZArchiver", "com.ntra.myntra"
+    ],
+    "Other": [
+      "com.openai.chatgpt", "com.chess", "com.anthropic.claude", "com.deepl.mobiletranslator",
+      "com.deepseek.chat", "com.dolby.dolbyon", "com.dramabox.drama", "eg.gov.enr",
+      "com.glasswire.android", "com.instapay.instapay", "air.com.kick.streaming",
+      "com.oscartv.app", "com.sandbox.game", "com.tdm", "com.yallashoot"
+    ]
+  },
+
+  "google_category_map": {
+    "0": "Media",
+    "1": "Media",
+    "2": "Funs & Casuals",
+    "3": "Tools",
+    "4": "Social",
+    "5": "Tools",
+    "6": "Media",
+    "7": "Tools"
+  }
+}
