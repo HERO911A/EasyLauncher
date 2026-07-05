@@ -25,11 +25,20 @@ class MainActivity : AppCompatActivity() {
 
         val dockGrid = findViewById<RecyclerView>(R.id.dockGrid)
         dockGrid.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        dockGrid.adapter = AppAdapter(DockHelper.getDockApps(this)) { app ->
-            launchApp(app.packageName)
+        try {
+            dockGrid.adapter = AppAdapter(DockHelper.getDockApps(this)) { app ->
+                launchApp(app.packageName)
+            }
+        } catch (e: Exception) {
+            // dock is a nice-to-have; never let it take the home screen down with it
         }
 
-        startLockScreenService()
+        try {
+            startLockScreenService()
+        } catch (e: Exception) {
+            // lock screen is optional - a failure here (missing permission, OEM
+            // restriction, etc.) must never crash the launcher itself
+        }
     }
 
     private fun startLockScreenService() {
@@ -50,12 +59,22 @@ class MainActivity : AppCompatActivity() {
         // Scanning + categorizing runs on a background thread since it touches
         // PackageManager for every installed app (can be slow on some devices).
         Thread {
-            val categorizer = AppCategorizer(this)
-            val folders = categorizer.buildFolders()
+            try {
+                val categorizer = AppCategorizer(this)
+                val folders = categorizer.buildFolders()
 
-            runOnUiThread {
-                recyclerView.adapter = FolderAdapter(folders) { folder ->
-                    showFolderDialog(folder)
+                runOnUiThread {
+                    recyclerView.adapter = FolderAdapter(folders) { folder ->
+                        showFolderDialog(folder)
+                    }
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    android.widget.Toast.makeText(
+                        this,
+                        "فشل تحميل التطبيقات: ${e.message}",
+                        android.widget.Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }.start()
